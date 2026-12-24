@@ -61,9 +61,9 @@
             \\ \implies x_c = \frac{x_e \cdot \ell_0}{\ell_1} $$ The interval \([-\frac{W}{2}, \frac{W}{2}]\) expectedly has a length of \(W\). and the \([-1, 1]\) has \(2\), therefore: $$ x_c = x_e \frac{2}{W} $$ And the coordinates after the perspective
             divide (which are in NDC): $$ x_{ndc} = x_e \frac{2n}{z_e\cdot W} $$ Similarly: $$ y_c = y_e \frac{2}{H} $$ and: $$ y_{ndc} = y_e \frac{2n}{z_e\cdot H } $$ What about \(z_{ndc}\)? It is a little bit trickier. We want to map \(z_e\) to \(z_{ndc}
             \in [-1, 1]\), but \(z_{ndc}(z_e)\) is non-linear with respect to \(z_e\)!
-            <br> Let's stop and breath for a moment and try to complete our projection matrix for \(x_c\), \(y_c\) and \(w_c\) $$ \mathbf{M}_{proj} \cdot P_{view} = \begin{bmatrix} x_c \\ z_c \\ z_c \\ w_c \end{bmatrix} $$ $$ $$ $$ \implies \mathbf{M}_{proj}
-            \cdot \begin{bmatrix} x_e \\ z_e \\ z_e \\ w_e \end{bmatrix} = \begin{bmatrix} x_c \\ z_c \\ z_c \\ w_c \end{bmatrix} $$ We already derived \(x_c\) and \(y_c\): $$ \begin{bmatrix} \frac{2}{W} & 0 & 0 & 0 \\ 0 & \frac{2}{H} & 0 & 0 \\ a_{1}
-            & a_{2} & a_{3} & a_{4} \\ 0 & 0 & \frac{1}{n} & 0\end{bmatrix} \cdot \begin{bmatrix} x_e \\ z_e \\ z_e \\ w_e \end{bmatrix} = \begin{bmatrix} x_c \\ z_c \\ z_c \\ w_c \end{bmatrix} $$ Evidently, from matrix multiplication: $$ z_c = a_1 x_e
+            <br> Let's stop and breath for a moment and try to complete our projection matrix for \(x_c\), \(y_c\) and \(w_c\) $$ \mathbf{M}_{proj} \cdot P_{view} = \begin{bmatrix} x_c \\ z_c \\ y_c \\ w_c \end{bmatrix} $$ $$ $$ $$ \implies \mathbf{M}_{proj}
+            \cdot \begin{bmatrix} x_e \\ y_e \\ z_e \\ w_e \end{bmatrix} = \begin{bmatrix} x_c \\ y_c \\ z_c \\ w_c \end{bmatrix} $$ We already derived \(x_c\) and \(y_c\): $$ \begin{bmatrix} \frac{2}{W} & 0 & 0 & 0 \\ 0 & \frac{2}{H} & 0 & 0 \\ a_{1}
+            & a_{2} & a_{3} & a_{4} \\ 0 & 0 & \frac{1}{n} & 0\end{bmatrix} \cdot \begin{bmatrix} x_e \\ y_e \\ z_e \\ w_e \end{bmatrix} = \begin{bmatrix} x_c \\ y_c \\ z_c \\ w_c \end{bmatrix} $$ Evidently, from matrix multiplication: $$ z_c = a_1 x_e
             + a_2 y_e + a_3 z_e + a_4 w_e $$ Since \(z_c\) is linearly independent from (does not depend on) \(x_e\) and \(y_e\): $$ a_1 = a_2 = 0 $$ and in view space our homogenous part is still \(1\): $$ w_e = 1 $$ What remains is: $$ z_c = a_3 z_e
             + a_4 $$ Remember that we are trying to map \(z_e\) to \([-1, 1]\) with respect to \([n, f]\). Unfortunately because \(z_{ndc}\) is non-linear with respect to \(z_e\) (because we divide it with \(z_e\)), one can't simply claim proportionality
             Like we did previously with \(x_e\) and \(y_e\): $$ \displaystyle \nexists_{k \in \mathbb{R}} \ \ z_{ndc} = k \cdot z_e $$ where \(k\) is free of \(z_e\)... So the mapping \(\mathcal{N} : z_e \mapsto z_{ndc}\) is non-linear... Sigh, this non-linearity
@@ -87,8 +87,8 @@
 
         <p>
 
-            As we have seen the transformation to clip coordinates is characterized by the matrix multiplication: $$ P_c = \mathbf{M}_{PV} \cdot P $$ And as we have discussed we clip when: $$ -1 > x_{ndc} \mid x_{ndc} > 1 $$ $$ -1 > y_{ndc} \mid y_{ndc} > 1 $$ $$
-            -1 > x_{ndc} \mid x_{ndc} > 1 $$ $$ -w_c > z_{c} \mid z_{c} > w_c $$ We will discuss how to construct another polygon from a clipped one in a later implementation chapter.
+            As we have seen the transformation to clip coordinates is characterized by the matrix multiplication: $$ P_c = \mathbf{M}_{PV} \cdot P $$ And as we have discussed we clip when: $$ -1 > x_{ndc} \mid x_{ndc} > 1 $$ $$ -1 > y_{ndc} \mid y_{ndc} > 1 $$
+            $$ -w_c > z_{c} \mid z_{c} > w_c $$ We will discuss how to construct another polygon from a clipped one in a later implementation chapter.
             <br>
             <br>
         </p>
