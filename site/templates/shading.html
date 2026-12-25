@@ -67,12 +67,27 @@
             \times \vec{b}) \cdot (\vec{a} \times \vec{b})} {||\vec{a} \times \vec{b}||^2 } $$ And for \(\beta\), substituting: $$ \bigg(\vec{p}\cdot{b} \ + \frac{(\vec{b} \times \vec{p}) \cdot (\vec{a} \times \vec{b})} {||\vec{a} \times \vec{b}||^2 }
             \vec{a}\cdot\vec{b}\biggr) \mathbf{b}^{-2} = \beta $$ or compactly: $$ \beta = \frac{(\vec{a} \times \vec{p}) \cdot (\vec{a} \times \vec{b})} {||\vec{a} \times \vec{b}||^2 } $$ These are precisely the formulas we can use to compute the screen
             space barycentrics.
-            <br>
             <br> Ok, we have come a long way. For an arbitrary triangle, we can start iterating points from its bounding box, compute \(\alpha\) and \(\beta\), then decide if that point is inside the triangle by checking if \(\alpha + \beta \le 1\), for \(\alpha
             \ge 0, \ \beta \ge 0\).
             <br> Now, we saw that a fragment shader knows a fragment inside the triangle (that is on the viewport, hence the single quotes) \(\triangle C'A'B'\) is: $$ f_{vp} = \gamma' C' + \alpha' A' + \beta' B', \ \text{where} \ \alpha' + \beta' + \gamma'
             = 1 $$ We already related: $$ f_{vs} = f_{vp} \cdot \mathfrak{P} (\vec{P}') $$ $$ \mathfrak{P} (\vec{P}) = \bigg(\frac{\alpha'}{w_A} + \frac{\beta'}{w_B} + \frac{\gamma'}{w_C} \bigg)^{-1} $$ So we can already get the fragment's viewspace coordinate.
-            That is of course if the projected surface could be parametrized linearly; which we assumed long ago, but still worth noting. Aaand there we go! This is the mathematical backbone of fragment shading!
+            <br>
+            Or if you want to interpolate via already known view barycentrics, remember our old equation:
+
+            $$
+            \frac{\gamma}{w_i}T_1 + \frac{u}{w_i}T_2+ \frac{v}{w_i}T_3 = \gamma'\frac{T_1}{w_{1}} + u'\frac{T_2}{w_{2}} + v'\frac{T_3}{w_{2}}
+            $$
+
+            Where screen barycentrics are denoted with primes and the unprimed ones are view space ones.
+            And \(\mathfrak{P} = w_i\).
+            <br>
+            It follows that:
+
+            $$
+            T_{view} = (\alpha_{screen} \cdot w_i) T_1 + (\beta_{screen} \cdot w_i) T_2 + (\gamma_{screen} \cdot w_i) T_3
+            $$
+            <br>
+            Keep in mind this is all valid if the projected surface could be parametrized linearly; which we assumed long ago, but still worth noting. And there it is. This is the mathematical backbone of fragment shading!
 
             <ol>
                 <li>
