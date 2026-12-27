@@ -72,7 +72,7 @@
             <br> Now, we saw that a fragment shader knows a fragment inside the triangle (that is on the viewport, hence the single quotes) \(\triangle C'A'B'\) is: $$ f_{vp} = \gamma' C' + \alpha' A' + \beta' B', \ \text{where} \ \alpha' + \beta' + \gamma'
             = 1 $$ We already related: $$ f_{vs} = f_{vp} \cdot \mathfrak{P} (\vec{P}') $$ $$ \mathfrak{P} (\vec{P}) = \bigg(\frac{\alpha'}{w_A} + \frac{\beta'}{w_B} + \frac{\gamma'}{w_C} \bigg)^{-1} $$ So we can already get the fragment's viewspace coordinate.
             <br>
-            Or if you want to interpolate via already known view barycentrics, remember our old equation:
+            Or if you want to interpolate using view barycentrics, remember our old equation:
 
             $$
             \frac{\gamma}{w_i}T_1 + \frac{u}{w_i}T_2+ \frac{v}{w_i}T_3 = \gamma'\frac{T_1}{w_{1}} + u'\frac{T_2}{w_{2}} + v'\frac{T_3}{w_{3}}
@@ -80,13 +80,6 @@
 
             Where screen barycentrics are denoted with primes and the unprimed ones are view space ones.
             And \(\mathfrak{P} = w_i\).
-            <br>
-            It follows that:
-
-            $$
-            T_{view} = (\gamma_{screen} \cdot w_i) T_1 + (\alpha_{screen} \cdot w_i) T_2 + (\beta_{screen} \cdot w_i) T_3
-            $$
-            <br>
             Keep in mind this is all valid if the projected surface could be parametrized linearly; which we assumed long ago, but still worth noting. And there it is. This is the mathematical backbone of fragment shading!
 
             <ol>
